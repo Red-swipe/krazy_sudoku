@@ -189,12 +189,14 @@
   function applySwitchVisual(btn, checked) { btn.setAttribute('aria-checked', String(checked)); const thumb = btn.querySelector('span'); thumb.classList.toggle('translate-x-5', checked); thumb.classList.toggle('translate-x-0', !checked); btn.classList.toggle('bg-light-primary', checked); btn.classList.toggle('dark:bg-dark-primary', checked); }
   function initSettings() {
     const s = settings();
-    document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => { s.theme = b.dataset.theme; saveSettings(s); applyStoredAppearance(); document.querySelectorAll('.theme-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
-    document.querySelectorAll('.font-btn').forEach(b => b.addEventListener('click', () => { s.fontStyle = b.dataset.font; saveSettings(s); applyStoredAppearance(); document.querySelectorAll('.font-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+    document.querySelectorAll('.theme-btn').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.theme === s.theme)); b.addEventListener('click', () => { s.theme = b.dataset.theme; saveSettings(s); applyStoredAppearance(); document.querySelectorAll('.theme-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }); });
+    document.querySelectorAll('.font-btn').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.font === s.fontStyle)); b.addEventListener('click', () => { s.fontStyle = b.dataset.font; saveSettings(s); applyStoredAppearance(); document.querySelectorAll('.font-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }); });
     document.querySelectorAll('.setting-switch').forEach(btn => { const key = btn.dataset.setting; applySwitchVisual(btn, Boolean(s[key])); btn.addEventListener('click', () => { s[key] = btn.getAttribute('aria-checked') !== 'true'; saveSettings(s); applySwitchVisual(btn, s[key]); }); });
     document.querySelectorAll('.limit-btn').forEach(btn => { btn.setAttribute('aria-pressed', String(btn.dataset.limit === s.mistakeLimit)); btn.addEventListener('click', () => { s.mistakeLimit = btn.dataset.limit; saveSettings(s); document.querySelectorAll('.limit-btn').forEach(x => x.setAttribute('aria-pressed', String(x === btn))); }); });
     const modal = document.getElementById('reset-modal'); document.getElementById('open-reset-btn').addEventListener('click', () => modal.showModal()); document.getElementById('cancel-reset-btn').addEventListener('click', () => modal.close()); document.getElementById('confirm-reset-btn').addEventListener('click', () => { Object.keys(localStorage).filter(k => k.startsWith('ks_board_') || k === KEYS.completed).forEach(k => localStorage.removeItem(k)); modal.close(); document.getElementById('reset-banner').hidden = false; }); document.getElementById('dismiss-banner-btn').addEventListener('click', () => document.getElementById('reset-banner').hidden = true);
   }
+
+  window.addEventListener('beforeunload', () => { if (boardState && currentPuzzle) persistBoard(); });
 
   async function boot() {
     applyStoredAppearance(); wireDrawer();
