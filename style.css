@@ -8,7 +8,9 @@ dialog::backdrop { backdrop-filter: blur(2px); }
 .font-btn,
 .limit-btn,
 .setting-switch {
-  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  transition-property: transform, opacity !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: ease-out !important;
 }
 
 /* The accessible state is the source of truth for segmented-control styling. */
