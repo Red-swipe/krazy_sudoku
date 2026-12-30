@@ -24,6 +24,7 @@
   const displayLevel = level => level === 'Homo Sapiens' ? 'Homosapiens' : level;
   const titleFor = puzzle => `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
   const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  const localDateLabel = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }).toUpperCase();
   const dateKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   const dailyPuzzle = () => { const today = new Date(); const start = new Date(today.getFullYear(), 0, 0); const day = Math.floor((today - start) / 86400000); return puzzles[day % puzzles.length]; };
   const puzzleById = id => puzzles.find(p => p.id === id) || dailyPuzzle();
@@ -78,7 +79,7 @@
     const today = new Date();
     const daily = dailyPuzzle();
     const label = document.getElementById('daily-label');
-    if (label) label.textContent = `DAILY PUZZLE • ${today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }).toUpperCase()}`;
+    if (label) label.textContent = `DAILY PUZZLE • ${localDateLabel(today)}`;
     const heading = document.getElementById('hero-heading');
     if (heading) heading.textContent = `Start ${titleFor(daily)}`;
     document.querySelectorAll('a[href*="puzzle=daily"]').forEach(a => a.href = `board.html?puzzle=${daily.id}`);
