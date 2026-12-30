@@ -13,6 +13,7 @@
   let puzzles = [];
   let currentPuzzle = null;
   let boardState = null;
+  let audioContext = null;
 
   const read = (key, fallback) => { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (_) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
@@ -27,6 +28,33 @@
   const dailyPuzzle = () => { const today = new Date(); const start = new Date(today.getFullYear(), 0, 0); const day = Math.floor((today - start) / 86400000); return puzzles[day % puzzles.length]; };
   const puzzleById = id => puzzles.find(p => p.id === id) || dailyPuzzle();
   const progressFor = id => read(KEYS.state(id), null);
+
+  function playSound(kind) {
+    if (!settings().soundCues) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext ||= new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    const now = audioContext.currentTime;
+    const profiles = {
+      tap: [220, 0.045, 0.018],
+      placed: [440, 0.08, 0.026],
+      mistake: [160, 0.14, 0.032],
+      complete: [660, 0.22, 0.038]
+    };
+    const [frequency, duration, volume] = profiles[kind] || profiles.tap;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = kind === 'mistake' ? 'triangle' : 'sine';
+    oscillator.frequency.setValueAtTime(frequency, now);
+    if (kind === 'complete') oscillator.frequency.exponentialRampToValueAtTime(880, now + duration);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + duration + 0.01);
+  }
 
   function applyStoredAppearance() {
     const s = settings();
@@ -152,11 +180,15 @@
     boardState.history.push({ i, value: boardState.board[i], notes });
     if (document.getElementById('btn-notes')?.getAttribute('aria-pressed') === 'true') {
       boardState.board[i] = 0; boardState.notes[i] = notes.includes(n) ? notes.filter(x => x !== n) : [...notes, n].sort();
+      playSound('placed');
     } else {
       boardState.board[i] = n; boardState.notes[i] = [];
       if (n !== Number(currentPuzzle.solution[i]) && settings().mistakeLimit !== 'off') {
         boardState.mistakes += 1;
+        playSound('mistake');
         if (boardState.mistakes >= Number(settings().mistakeLimit)) { persistBoard(); renderBoard(); createMistakeModal(); document.getElementById('mistake-modal').showModal(); return; }
+      } else {
+        playSound('placed');
       }
       if (n === Number(currentPuzzle.solution[i])) removeRelatedNotes(i, n);
     }
@@ -165,7 +197,7 @@
   function erase() { if (!boardState || currentPuzzle.puzzle[boardState.selected] === '0' && !boardState.completed) { boardState.history.push({ i: boardState.selected, value: boardState.board[boardState.selected], notes: [...(boardState.notes[boardState.selected] || [])] }); boardState.board[boardState.selected] = 0; boardState.notes[boardState.selected] = []; persistBoard(); renderBoard(); } }
   function undo() { const h = boardState?.history.pop(); if (!h) return; boardState.selected = h.i; boardState.board[h.i] = h.value; boardState.notes[h.i] = h.notes; persistBoard(); renderBoard(); }
   function hint() { if (!boardState) return; let i = boardState.selected; if (boardState.board[i] === Number(currentPuzzle.solution[i])) i = boardState.board.findIndex((v, n) => v !== Number(currentPuzzle.solution[n])); if (i < 0) return; boardState.selected = i; boardState.board[i] = Number(currentPuzzle.solution[i]); boardState.notes[i] = []; removeRelatedNotes(i, boardState.board[i]); persistBoard(); renderBoard(); }
-  function completeBoard() { if (boardState.completed) return; boardState.completed = true; write(KEYS.state(currentPuzzle.id), boardState); const all = completed(); const prior = all[currentPuzzle.id]?.time; all[currentPuzzle.id] = { time: prior ? Math.min(prior, boardState.seconds) : boardState.seconds, completedAt: new Date().toISOString() }; write(KEYS.completed, all); document.getElementById('victory-time').textContent = formatTime(boardState.seconds); document.getElementById('victory-mistakes').textContent = String(boardState.mistakes); document.getElementById('victory-modal').showModal(); }
+  function completeBoard() { if (boardState.completed) return; boardState.completed = true; playSound('complete'); write(KEYS.state(currentPuzzle.id), boardState); const all = completed(); const prior = all[currentPuzzle.id]?.time; all[currentPuzzle.id] = { time: prior ? Math.min(prior, boardState.seconds) : boardState.seconds, completedAt: new Date().toISOString() }; write(KEYS.completed, all); document.getElementById('victory-time').textContent = formatTime(boardState.seconds); document.getElementById('victory-mistakes').textContent = String(boardState.mistakes); document.getElementById('victory-modal').showModal(); }
 
   function initBoard() {
     currentPuzzle = puzzleById(new URLSearchParams(location.search).get('puzzle'));
@@ -199,6 +231,10 @@
 
   async function boot() {
     applyStoredAppearance(); wireDrawer();
+    document.addEventListener('click', event => {
+      const button = event.target.closest('button, a');
+      if (button && !button.closest('#number-pad') && !button.matches('.setting-switch')) playSound('tap');
+    });
     try { const response = await fetch('puzzles.json'); puzzles = await response.json(); } catch (_) { return; }
     if (document.getElementById('puzzle-grid')) initHub(); else if (document.getElementById('sudoku-grid')) initBoard(); else if (document.querySelector('.setting-switch')) initSettings();
   }
