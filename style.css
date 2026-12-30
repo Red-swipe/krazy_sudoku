@@ -1,7 +1,51 @@
-/* Small additions shared by the preserved Stitch pages. */
+/* Shared polish layered over the preserved Stitch styles. */
 button, a { -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 dialog::backdrop { backdrop-filter: blur(2px); }
 .sudoku-cell-digit { font-size: clamp(1.2rem, 4.8vw, 2rem); }
+
+.theme-btn,
+.font-btn,
+.limit-btn,
+.setting-switch {
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+}
+
+/* The accessible state is the source of truth for segmented-control styling. */
+.theme-btn[aria-pressed="true"],
+.font-btn[aria-pressed="true"],
+.limit-btn[aria-pressed="true"] {
+  background-color: #071D19 !important;
+  color: #FFFFFF !important;
+}
+.theme-btn[aria-pressed="false"],
+.font-btn[aria-pressed="false"],
+.limit-btn[aria-pressed="false"] {
+  background-color: transparent !important;
+  color: #3B4A46 !important;
+}
+.dark .theme-btn[aria-pressed="true"],
+.dark .font-btn[aria-pressed="true"],
+.dark .limit-btn[aria-pressed="true"] {
+  background-color: #B4CBC5 !important;
+  color: #1F3430 !important;
+}
+.dark .theme-btn[aria-pressed="false"],
+.dark .font-btn[aria-pressed="false"],
+.dark .limit-btn[aria-pressed="false"] {
+  color: #B9CAC5 !important;
+}
+
+@media (hover: hover) {
+  .theme-btn:hover,
+  .font-btn:hover,
+  .limit-btn:hover,
+  .setting-switch:hover {
+    opacity: 0.86;
+    transform: translateY(-1px);
+  }
+}
+
 @media (max-width: 640px) {
   .sudoku-cell-digit { font-size: clamp(1rem, 6.5vw, 1.65rem); }
   main { padding-top: 20px !important; }
