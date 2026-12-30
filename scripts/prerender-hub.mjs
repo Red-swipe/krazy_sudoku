@@ -1,8 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const puzzles = JSON.parse(await readFile(new URL('../puzzles.json', import.meta.url), 'utf8'));
+const names = JSON.parse(await readFile(new URL('../names.json', import.meta.url), 'utf8'));
 const displayLevel = level => level === 'Homo Sapiens' ? 'Homosapiens' : level;
-const titleFor = puzzle => `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
+const titleFor = puzzle => names[puzzle.id] || `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 const cards = puzzles.map(puzzle => {
@@ -20,8 +21,9 @@ const start = '        <div id="puzzle-grid"';
 const startIndex = html.indexOf(start);
 if (startIndex < 0) throw new Error('puzzle-grid start not found');
 const contentStart = html.indexOf('>', startIndex) + 1;
-const endIndex = html.indexOf('</div>', contentStart);
+const endMarker = '        </div>\n      </section>';
+const endIndex = html.indexOf(endMarker, contentStart);
 if (endIndex < 0) throw new Error('puzzle-grid end not found');
-const next = `${html.slice(0, contentStart)}\n${cards}\n        ${html.slice(endIndex)}`;
+const next = `${html.slice(0, contentStart)}\n${cards}\n${html.slice(endIndex)}`;
 await writeFile(file, next);
 console.log(`Prerendered ${puzzles.length} puzzle cards into index.html`);

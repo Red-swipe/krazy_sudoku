@@ -11,6 +11,7 @@
     autoRemoveNotes: true, showTimer: true, mistakeLimit: '3', soundCues: false
   };
   let puzzles = [];
+  let puzzleNames = {};
   let currentPuzzle = null;
   let boardState = null;
   let audioContext = null;
@@ -22,7 +23,7 @@
   const saveSettings = value => write(KEYS.settings, value);
   const levelSlug = level => level === 'Homo Sapiens' ? 'homosapiens' : level.toLowerCase().replace(/\s+/g, '-');
   const displayLevel = level => level === 'Homo Sapiens' ? 'Homosapiens' : level;
-  const titleFor = puzzle => `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
+  const titleFor = puzzle => puzzleNames[puzzle.id] || `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
   const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
   const localDateLabel = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }).toUpperCase();
   const dailyPuzzle = () => { const today = new Date(); const start = new Date(today.getFullYear(), 0, 0); const day = Math.floor((today - start) / 86400000); return puzzles[day % puzzles.length]; };
@@ -235,7 +236,11 @@
       const button = event.target.closest('button, a');
       if (button && !button.closest('#number-pad') && !button.matches('.setting-switch')) playSound('tap');
     });
-    try { const response = await fetch('puzzles.json'); puzzles = await response.json(); } catch (_) { return; }
+    try {
+      const [puzzleResponse, namesResponse] = await Promise.all([fetch('puzzles.json'), fetch('names.json')]);
+      puzzles = await puzzleResponse.json();
+      puzzleNames = await namesResponse.json();
+    } catch (_) { return; }
     if (document.getElementById('puzzle-grid')) initHub(); else if (document.getElementById('sudoku-grid')) initBoard(); else if (document.querySelector('.setting-switch')) initSettings();
   }
   boot();
