@@ -20,7 +20,7 @@
   const settings = () => ({ ...DEFAULT_SETTINGS, ...read(KEYS.settings, {}) });
   const completed = () => read(KEYS.completed, {});
   const saveSettings = value => write(KEYS.settings, value);
-  const levelSlug = level => level.toLowerCase().replace(/\s+/g, '-');
+  const levelSlug = level => level === 'Homo Sapiens' ? 'homosapiens' : level.toLowerCase().replace(/\s+/g, '-');
   const displayLevel = level => level === 'Homo Sapiens' ? 'Homosapiens' : level;
   const titleFor = puzzle => `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
   const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
