@@ -75,8 +75,8 @@
 
   function makeFilterClass(active) {
     return active
-      ? 'difficulty-chip inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs min-h-[40px] font-mono text-label-md transition-colors duration-state-change ease-state-change'
-      : 'difficulty-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs min-h-[40px] font-mono text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high';
+      ? 'difficulty-chip inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs min-h-[40px] font-mono text-label-md transition-[transform,opacity] duration-state-change ease-state-change'
+      : 'difficulty-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs min-h-[40px] font-mono text-label-md transition-[transform,opacity] duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high';
   }
 
   function renderHub(filter = 'all') {

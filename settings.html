@@ -187,22 +187,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Desktop & Tablet Navigation -->
         <nav aria-label="Primary" class="hidden sm:flex items-center gap-gutter-xs">
-          <a href="index.html" class="inline-flex items-center gap-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg transition-[transform,opacity] duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg">Puzzles</span>
           </a>
-          <a href="board.html" class="inline-flex items-center gap-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <a href="board.html" class="inline-flex items-center gap-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg transition-[transform,opacity] duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
             <span data-design-text-token="label-lg">Play</span>
           </a>
-          <a href="settings.html" aria-current="page" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <a href="settings.html" aria-current="page" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg transition-[transform,opacity] duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
             <span data-design-text-token="label-lg">Settings</span>
           </a>
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <a href="board.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent text-on-accent px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">
+          <a href="board.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent text-on-accent px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-[transform,opacity] duration-state-change ease-state-change">
             <span data-design-text-token="label-lg">Back to Board</span>
           </a>
 
@@ -245,11 +245,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Switch between airy sage daylight and deep forest night mode.</span>
             </div>
             <div role="group" aria-label="Colour Theme" class="inline-flex items-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high p-1 self-start sm:self-auto shrink-0">
-              <button type="button" data-theme="light" aria-pressed="true" class="theme-btn inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change">
+              <button type="button" data-theme="light" aria-pressed="true" class="theme-btn inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-[transform,opacity] duration-state-change">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
                 <span>Light</span>
               </button>
-              <button type="button" data-theme="dark" aria-pressed="false" class="theme-btn inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">
+              <button type="button" data-theme="dark" aria-pressed="false" class="theme-btn inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-[transform,opacity] duration-state-change">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
                 <span>Dark</span>
               </button>
@@ -263,10 +263,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Choose crisp editorial typography or nostalgic Pixelify Sans across headings, controls, and grid digits.</span>
             </div>
             <div role="group" aria-label="Font Style" class="inline-flex items-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high p-1 self-start sm:self-auto shrink-0">
-              <button type="button" data-font="normal" aria-pressed="true" class="font-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change">
+              <button type="button" data-font="normal" aria-pressed="true" class="font-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-[transform,opacity] duration-state-change">
                 <span>Normal</span>
               </button>
-              <button type="button" data-font="pixel" aria-pressed="false" class="font-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">
+              <button type="button" data-font="pixel" aria-pressed="false" class="font-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-[transform,opacity] duration-state-change">
                 <span>Pixel</span>
               </button>
             </div>
@@ -285,7 +285,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Highlight matching digits</span>
               <span data-design-text-token="body-md" id="desc-highlight" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tint every cell on the board that shares the selected number.</span>
             </div>
-            <button type="button" role="switch" aria-checked="true" aria-describedby="desc-highlight" data-setting="highlightDigits" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <button type="button" role="switch" aria-checked="true" aria-describedby="desc-highlight" data-setting="highlightDigits" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary p-0.5 transition-[transform,opacity] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
               <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-on-primary transition-transform duration-state-change ease-state-change translate-x-5"></span>
             </button>
           </div>
@@ -296,7 +296,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Auto-remove notes</span>
               <span data-design-text-token="body-md" id="desc-notes" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Clear matching candidate digits from the same row, column, and 3×3 box.</span>
             </div>
-            <button type="button" role="switch" aria-checked="true" aria-describedby="desc-notes" data-setting="autoRemoveNotes" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <button type="button" role="switch" aria-checked="true" aria-describedby="desc-notes" data-setting="autoRemoveNotes" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary p-0.5 transition-[transform,opacity] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
               <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-on-primary transition-transform duration-state-change ease-state-change translate-x-5"></span>
             </button>
           </div>
@@ -307,7 +307,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Show timer</span>
               <span data-design-text-token="body-md" id="desc-timer" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Display elapsed minutes and seconds above the board.</span>
             </div>
-            <button type="button" role="switch" aria-checked="true" aria-describedby="desc-timer" data-setting="showTimer" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <button type="button" role="switch" aria-checked="true" aria-describedby="desc-timer" data-setting="showTimer" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary p-0.5 transition-[transform,opacity] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
               <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-on-primary transition-transform duration-state-change ease-state-change translate-x-5"></span>
             </button>
           </div>
@@ -319,9 +319,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Choose how many incorrect entries are allowed per board.</span>
             </div>
             <div role="group" aria-label="Mistake limit" class="inline-flex items-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high p-1 self-start sm:self-auto shrink-0">
-              <button type="button" data-limit="off" aria-pressed="false" class="limit-btn rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">Off</button>
-              <button type="button" data-limit="3" aria-pressed="true" class="limit-btn rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change">3</button>
-              <button type="button" data-limit="5" aria-pressed="false" class="limit-btn rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">5</button>
+              <button type="button" data-limit="off" aria-pressed="false" class="limit-btn rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-[transform,opacity] duration-state-change">Off</button>
+              <button type="button" data-limit="3" aria-pressed="true" class="limit-btn rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-[transform,opacity] duration-state-change">3</button>
+              <button type="button" data-limit="5" aria-pressed="false" class="limit-btn rounded-full px-gutter-md py-gutter-xs min-h-[36px] font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-[transform,opacity] duration-state-change">5</button>
             </div>
           </div>
         </div>
@@ -336,7 +336,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Sound effects</span>
             <span data-design-text-token="body-md" id="desc-sound" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Soft, short feedback when placing digits or completing a 3×3 box.</span>
           </div>
-          <button type="button" role="switch" aria-checked="false" aria-describedby="desc-sound" data-setting="soundCues" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-highest p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <button type="button" role="switch" aria-checked="false" aria-describedby="desc-sound" data-setting="soundCues" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-highest p-0.5 transition-[transform,opacity] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-on-surface transition-transform duration-state-change ease-state-change translate-x-0"></span>
           </button>
         </div>
@@ -351,7 +351,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">Reset saved progress</span>
             <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Clear your active board state and local completion history.</span>
           </div>
-          <button id="open-reset-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg hover:bg-light-error hover:text-light-on-error dark:hover:bg-dark-error dark:hover:text-dark-on-error transition-colors duration-state-change self-start sm:self-auto">
+          <button id="open-reset-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg hover:bg-light-error hover:text-light-on-error dark:hover:bg-dark-error dark:hover:text-dark-on-error transition-[transform,opacity] duration-state-change self-start sm:self-auto">
             <span data-design-text-token="label-lg">Reset Progress</span>
           </button>
         </div>
