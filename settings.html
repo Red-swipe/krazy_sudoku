@@ -226,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <!-- Feedback Toast Banner (hidden by default) -->
-      <div id="reset-banner" hidden class="rounded-lg bg-success-container dark:bg-dark-secondary-container text-on-success-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div id="reset-banner" hidden role="status" aria-live="polite" class="rounded-lg bg-success-container dark:bg-dark-secondary-container text-on-success-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
         <span data-design-text-token="body-md" class="font-body text-body-md">Saved board progress and completion history have been cleared.</span>
         <button id="dismiss-banner-btn" type="button" aria-label="Dismiss message" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
