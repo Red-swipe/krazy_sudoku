@@ -13,7 +13,6 @@
   let puzzles = [];
   let currentPuzzle = null;
   let boardState = null;
-  let timerHandle = null;
 
   const read = (key, fallback) => { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (_) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
@@ -25,7 +24,6 @@
   const titleFor = puzzle => `${displayLevel(puzzle.level)} Puzzle #${String(Number(puzzle.id.split('_').pop())).padStart(2, '0')}`;
   const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
   const localDateLabel = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }).toUpperCase();
-  const dateKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   const dailyPuzzle = () => { const today = new Date(); const start = new Date(today.getFullYear(), 0, 0); const day = Math.floor((today - start) / 86400000); return puzzles[day % puzzles.length]; };
   const puzzleById = id => puzzles.find(p => p.id === id) || dailyPuzzle();
   const progressFor = id => read(KEYS.state(id), null);
@@ -64,7 +62,7 @@
       const best = completed()[p.id]?.time;
       return `<article class="group rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm ${done ? 'ring-1 ring-success' : ''}">
         <div class="flex items-start justify-between gap-gutter-sm"><div><h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">${titleFor(p)}</h3><p data-design-text-token="label-md" class="font-mono text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">${displayLevel(p.level).toUpperCase()} • ${clues} CLUES</p></div>${done ? '<span class="material-symbols-outlined text-success dark:text-dark-secondary" aria-label="Completed">check_circle</span>' : ''}</div>
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${done ? `Completed in ${formatTime(best)}` : state ? 'In progress on this device' : 'A fresh board awaits.'}</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${done ? `Completed • Best time ${formatTime(best)}` : state ? 'In progress' : 'Not started'}</p>
         <a href="board.html?puzzle=${encodeURIComponent(p.id)}" class="mt-auto inline-flex items-center justify-center gap-gutter-xs rounded-full ${done ? 'bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant' : 'bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary'} px-gutter-md py-gutter-xs min-h-[40px] font-body text-label-lg">${done ? 'Play Again' : state ? 'Continue' : 'Play Puzzle'}<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
       </article>`;
     }).join('');
@@ -184,7 +182,7 @@
     document.querySelectorAll('.new-diff-btn').forEach(b => b.addEventListener('click', () => { const level = b.dataset.newDiff === 'homosapiens' ? 'Homo Sapiens' : b.dataset.newDiff.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); currentPuzzle = puzzles.find(p => p.level === level) || dailyPuzzle(); history.replaceState({}, '', `board.html?puzzle=${currentPuzzle.id}`); document.getElementById('new-game-modal').close(); loadBoard(); renderBoard(); }));
     document.getElementById('victory-new-btn').addEventListener('click', () => { document.getElementById('victory-modal').close(); resetBoard(); });
     document.addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (/^[1-9]$/.test(e.key)) enterDigit(Number(e.key)); else if (e.key === 'Backspace' || e.key === 'Delete') erase(); else if (e.key.toLowerCase() === 'n') document.getElementById('btn-notes').click(); else if (e.key === 'ArrowRight') selectCell(boardState.selected % 9 === 8 ? boardState.selected - 8 : boardState.selected + 1); else if (e.key === 'ArrowLeft') selectCell(boardState.selected % 9 === 0 ? boardState.selected + 8 : boardState.selected - 1); else if (e.key === 'ArrowDown') selectCell((boardState.selected + 9) % 81); else if (e.key === 'ArrowUp') selectCell((boardState.selected + 72) % 81); });
-    timerHandle = setInterval(() => { if (boardState && !boardState.paused && !boardState.completed && !document.querySelector('dialog[open]')) { boardState.seconds += 1; persistBoard(); renderBoard(); } }, 1000);
+    setInterval(() => { if (boardState && !boardState.paused && !boardState.completed && !document.querySelector('dialog[open]')) { boardState.seconds += 1; persistBoard(); renderBoard(); } }, 1000);
   }
 
   function applySwitchVisual(btn, checked) { btn.setAttribute('aria-checked', String(checked)); const thumb = btn.querySelector('span'); thumb.classList.toggle('translate-x-5', checked); thumb.classList.toggle('translate-x-0', !checked); btn.classList.toggle('bg-light-primary', checked); btn.classList.toggle('dark:bg-dark-primary', checked); }
@@ -201,7 +199,7 @@
 
   async function boot() {
     applyStoredAppearance(); wireDrawer();
-    try { const response = await fetch('puzzles.json'); puzzles = await response.json(); } catch (e) { console.error('Unable to load puzzles.json', e); return; }
+    try { const response = await fetch('puzzles.json'); puzzles = await response.json(); } catch (_) { return; }
     if (document.getElementById('puzzle-grid')) initHub(); else if (document.getElementById('sudoku-grid')) initBoard(); else if (document.querySelector('.setting-switch')) initSettings();
   }
   boot();
